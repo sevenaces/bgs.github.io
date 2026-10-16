@@ -94,9 +94,7 @@ export default function App() {
         {activeTab === 'home' && (
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8">
             <HomeView
-              meetups={meetups}
               onExploreGames={() => handleTabChange('games')}
-              onExploreMeetups={() => handleTabChange('meetups')}
               onOpenJoin={() => setIsJoinOpen(true)}
             />
           </div>

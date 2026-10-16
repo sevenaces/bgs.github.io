@@ -1,5 +1,5 @@
 import React from 'react';
-import { Dices, Home, Gamepad2, Calendar, MessageCircle } from 'lucide-react';
+import { Dices, Home, Gamepad2, MessageCircle } from 'lucide-react';
 
 export type TabType = 'home' | 'games' | 'meetups';
 
@@ -57,19 +57,6 @@ export function Header({ activeTab, onTabChange, onOpenJoin }: HeaderProps) {
             >
               <Gamepad2 className="w-4 h-4" />
               <span>Games</span>
-            </button>
-
-            <button
-              id="tab-meetups-desktop"
-              onClick={() => onTabChange('meetups')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-sm font-medium transition-colors ${
-                activeTab === 'meetups'
-                  ? 'bg-neutral-900 text-white'
-                  : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
-              }`}
-            >
-              <Calendar className="w-4 h-4" />
-              <span>Meetups</span>
             </button>
 
             <button
