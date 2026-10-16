@@ -2,6 +2,40 @@ import { BoardGame } from "../types";
 
 export const GAMES: BoardGame[] = [
     {
+      "id": "ticket-to-ride-europe",
+      "name": "Ticket to Ride: Europe",
+      "owner": "Parag",
+      "thumbnail": "/thumbnails/ticket_to_ride_europe.jpg",
+      "minPlayers": 2,
+      "maxPlayers": 5,
+      "playingTime": 30,
+      "bggId": "14996",
+      "bggRating": 7.5,
+      "yearPublished": 2005,
+      "categories": [
+        "Standalone"
+      ],
+      source: "custom"
+    },
+
+        {
+      "id": "grab-that-dino",
+      "name": "Grab that dino",
+      "owner": "Parag",
+      "thumbnail": "/thumbnails/grab-that-dino.jpg",
+      "minPlayers": 3,
+      "maxPlayers": 8,
+      "playingTime": 20,
+      "bggId": "445225",
+      "bggRating": 6.0,
+      "yearPublished": 2025,
+      "categories": [
+        "Standalone"
+      ],
+      source: "custom"
+    },
+
+    {
       "id": "khau-gali",
       "name": "Khau Gali",
       "owner": "Parag",
@@ -15,6 +49,7 @@ export const GAMES: BoardGame[] = [
       ],
       source: "custom"
     },
+
   {
     "id": "7-wonders-duel",
     "name": "7 Wonders Duel",
