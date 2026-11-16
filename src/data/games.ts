@@ -1,5 +1,5 @@
 import { BoardGame } from "../types";
-
+  
 export const GAMES: BoardGame[] = [
     {
       "id": "ticket-to-ride-europe",
@@ -12,6 +12,22 @@ export const GAMES: BoardGame[] = [
       "bggId": "14996",
       "bggRating": 7.5,
       "yearPublished": 2005,
+      "categories": [
+        "Standalone"
+      ],
+      source: "custom"
+    },
+    {
+      "id": "survive-the-island",
+      "name": "Survive the Island",
+      "owner": "Parag",
+      "thumbnail": "/thumbnails/survive_the_island.png",
+      "minPlayers": 2,
+      "maxPlayers": 5,
+      "playingTime": 30,
+      "bggId": "8337555",
+      "bggRating": 7.4,
+      "yearPublished": 2024,
       "categories": [
         "Standalone"
       ],
