@@ -1,7 +1,8 @@
 import React from 'react';
-import { Star, Dices, MessageCircle, MapPin, X } from 'lucide-react';
+import { Star, Dices, MessageCircle, MapPin, X, Users, Clock, Brain } from 'lucide-react';
 import { BoardGame } from '../types';
 import { trackEvent } from '../lib/analytics';
+import { formatPlayerCount, formatDuration, getComplexityBadgeClasses } from '../lib/gameStats';
 
 interface GameDetailDialogProps {
   game: BoardGame | null;
@@ -13,6 +14,13 @@ export function GameDetailDialog({ game, isOpen, onClose }: GameDetailDialogProp
   if (!isOpen || !game) return null;
 
   const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/J8JQz88u0lL0AFTniFGLbk';
+
+  const formatLocationLabel = (name: string) => {
+    const lower = name.toLowerCase();
+    if (lower.includes('parag')) return 'Meetups only';
+    if (lower.includes('dharitri')) return 'Play at Cafe';
+    return `Play at: ${name.trim()}`;
+  };
 
   const handleFindPlayersClick = () => {
     trackEvent('find_players_click', {
@@ -77,36 +85,76 @@ export function GameDetailDialog({ game, isOpen, onClose }: GameDetailDialogProp
             <div className="mt-3 space-y-1.5">
               {game.owners && game.owners.length > 0 ? (
                 game.owners.map((o, idx) => {
-                  const ownerNameClean = o.name.replace(/\s*\(reachparag\)/i, '').trim();
                   return (
                     <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-neutral-700 bg-neutral-50 p-2.5 rounded-lg border border-neutral-200">
                       <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
                       <span>
-                        Play at: <strong className="font-semibold text-neutral-900">{ownerNameClean}</strong>
+                        <strong className="font-semibold text-neutral-900">{formatLocationLabel(o.name)}</strong>
                         {o.note && <span className="text-neutral-500 ml-1 font-normal">({o.note})</span>}
                       </span>
                     </div>
                   );
                 })
               ) : game.owner && game.owner.includes('&') ? (
-                game.owner.split('&').map((name, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-neutral-700 bg-neutral-50 p-2.5 rounded-lg border border-neutral-200">
-                    <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>
-                      Play at: <strong className="font-semibold text-neutral-900">{name.trim()}</strong>
-                    </span>
-                  </div>
-                ))
+                <div className="flex items-center gap-2 text-xs sm:text-sm text-neutral-700 bg-neutral-50 p-2.5 rounded-lg border border-neutral-200">
+                  <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>
+                    <strong className="font-semibold text-neutral-900">Play at Cafe &amp; Meetups</strong>
+                  </span>
+                </div>
               ) : (
                 <div className="flex items-center gap-2 text-xs sm:text-sm text-neutral-700 bg-neutral-50 p-2.5 rounded-lg border border-neutral-200">
                   <MapPin className="w-4 h-4 text-emerald-600 shrink-0" />
                   <span>
-                    Play at: <strong className="font-semibold text-neutral-900">{game.owner || 'Dharitri Cafe'}</strong>
+                    <strong className="font-semibold text-neutral-900">{formatLocationLabel(game.owner || 'Dharitri Cafe')}</strong>
                   </span>
                 </div>
               )}
             </div>
           </div>
+
+          {/* Key Specs: Players, Duration, Complexity */}
+          {(formatPlayerCount(game) || formatDuration(game) || game.complexity) && (
+            <div className="grid grid-cols-3 gap-2">
+              <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-2.5">
+                <div className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-neutral-500">
+                  <Users className="w-3 h-3 text-neutral-400" />
+                  <span>Players</span>
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-neutral-900 mt-1">
+                  {formatPlayerCount(game) || '—'}
+                </div>
+              </div>
+
+              <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-2.5">
+                <div className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-neutral-500">
+                  <Clock className="w-3 h-3 text-neutral-400" />
+                  <span>Duration</span>
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-neutral-900 mt-1">
+                  {formatDuration(game) || '—'}
+                </div>
+              </div>
+
+              <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-2.5">
+                <div className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-neutral-500">
+                  <Brain className="w-3 h-3 text-neutral-400" />
+                  <span>Complexity</span>
+                </div>
+                <div className="mt-1">
+                  {game.complexity ? (
+                    <span
+                      className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[11px] font-semibold leading-tight ${getComplexityBadgeClasses(game.complexity)}`}
+                    >
+                      {game.complexity}
+                    </span>
+                  ) : (
+                    <span className="text-xs sm:text-sm font-semibold text-neutral-900">—</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Description / Categories if available */}
           {game.description && (

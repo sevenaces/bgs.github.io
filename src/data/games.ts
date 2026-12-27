@@ -1,88 +1,109 @@
 import { BoardGame } from "../types";
-  
+
 export const GAMES: BoardGame[] = [
-    {
-      "id": "pookalam-the-kings-welcome",
-      "name": "Pookalam: The King's Welcome",
-      "owner": "Parag",
-      "thumbnail": "/thumbnails/pookalam.webp",
-      "minPlayers": 1,
-      "maxPlayers": 4,
-      "minPlayTime": 30,
-      "maxPlayTime": 45,
-      "playingTime": 45,
-      "yearPublished": 2026,
-      "categories": [
-        "Standalone"
-      ],
-      "description": "Inspired by Onam, the traditional harvest festival of Kerala, draft and layer flower cards to strategically build a vibrant pookalam flower carpet to welcome King Mahabali.",
-      source: "custom"
-    },
-    {
-      "id": "ticket-to-ride-europe",
-      "name": "Ticket to Ride: Europe",
-      "owner": "Parag",
-      "thumbnail": "/thumbnails/ticket_to_ride_europe.webp",
-      "minPlayers": 2,
-      "maxPlayers": 5,
-      "playingTime": 30,
-      "bggId": "14996",
-      "bggRating": 7.5,
-      "yearPublished": 2005,
-      "categories": [
-        "Standalone"
-      ],
-      source: "custom"
-    },
-    {
-      "id": "survive-the-island",
-      "name": "Survive the Island",
-      "owner": "Parag",
-      "thumbnail": "/thumbnails/survive_the_island.webp",
-      "minPlayers": 2,
-      "maxPlayers": 5,
-      "playingTime": 30,
-      "bggId": "8337555",
-      "bggRating": 7.4,
-      "yearPublished": 2024,
-      "categories": [
-        "Standalone"
-      ],
-      source: "custom"
-    },
-
-        {
-      "id": "grab-that-dino",
-      "name": "Grab that dino",
-      "owner": "Parag",
-      "thumbnail": "/thumbnails/grab-that-dino.webp",
-      "minPlayers": 3,
-      "maxPlayers": 8,
-      "playingTime": 20,
-      "bggId": "445225",
-      "bggRating": 6.0,
-      "yearPublished": 2025,
-      "categories": [
-        "Standalone"
-      ],
-      source: "custom"
-    },
-
-    {
-      "id": "khau-gali",
-      "name": "Khau Gali",
-      "owner": "Parag",
-      "thumbnail": "/thumbnails/khaugali.webp",
-      "minPlayers": 2,
-      "maxPlayers": 4,
-      "playingTime": 30,
-      "yearPublished": "Upcoming",
-      "categories": [
-        "Standalone"
-      ],
-      source: "custom"
-    },
-
+  {
+    "id": "cats-from-hell",
+    "name": "Cats from Hell",
+    "owner": "Parag",
+    "thumbnail": "/thumbnails/cats-from-hell.webp",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "playingTime": 30,
+    "categories": [
+      "Standalone"
+    ],
+    "description": "A chaotic card game by Foxnut Studios where you try to complete everyday chores while other players unleash mischievous cats to sabotage your day.",
+    "source": "custom",
+    "complexity": "Easy"
+  },
+  {
+    "id": "pookalam-the-kings-welcome",
+    "name": "Pookalam: The King's Welcome",
+    "owner": "Parag",
+    "thumbnail": "/thumbnails/pookalam.webp",
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "minPlayTime": 30,
+    "maxPlayTime": 45,
+    "playingTime": 45,
+    "yearPublished": 2026,
+    "categories": [
+      "Standalone"
+    ],
+    "description": "Inspired by Onam, the traditional harvest festival of Kerala, draft and layer flower cards to strategically build a vibrant pookalam flower carpet to welcome King Mahabali.",
+    "source": "custom",
+    "complexity": "Light-Medium"
+  },
+  {
+    "id": "ticket-to-ride-europe",
+    "name": "Ticket to Ride: Europe",
+    "owner": "Parag",
+    "thumbnail": "/thumbnails/ticket_to_ride_europe.webp",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "playingTime": 45,
+    "bggId": "14996",
+    "bggRating": 7.5,
+    "yearPublished": 2005,
+    "categories": [
+      "Standalone"
+    ],
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 60,
+    "complexity": "Light-Medium"
+  },
+  {
+    "id": "survive-the-island",
+    "name": "Survive the Island",
+    "owner": "Parag",
+    "thumbnail": "/thumbnails/survive_the_island.webp",
+    "minPlayers": 2,
+    "maxPlayers": 5,
+    "playingTime": 45,
+    "bggId": "8337555",
+    "bggRating": 7.4,
+    "yearPublished": 2024,
+    "categories": [
+      "Standalone"
+    ],
+    "source": "custom",
+    "complexity": "Easy"
+  },
+  {
+    "id": "grab-that-dino",
+    "name": "Grab that dino",
+    "owner": "Parag",
+    "thumbnail": "/thumbnails/grab-that-dino.webp",
+    "minPlayers": 3,
+    "maxPlayers": 8,
+    "playingTime": 20,
+    "bggId": "445225",
+    "bggRating": 6,
+    "yearPublished": 2025,
+    "categories": [
+      "Standalone"
+    ],
+    "source": "custom",
+    "complexity": "Easy"
+  },
+  {
+    "id": "khau-gali",
+    "name": "Khau Gali",
+    "owner": "Parag",
+    "thumbnail": "/thumbnails/khaugali.webp",
+    "minPlayers": 1,
+    "maxPlayers": 6,
+    "playingTime": 25,
+    "yearPublished": "Upcoming",
+    "categories": [
+      "Standalone"
+    ],
+    "source": "custom",
+    "minPlayTime": 15,
+    "maxPlayTime": 25,
+    "complexity": "Easy"
+  },
   {
     "id": "7-wonders-duel",
     "name": "7 Wonders Duel",
@@ -98,7 +119,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=NlygiFc_xNY",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "heat",
@@ -114,7 +136,10 @@ export const GAMES: BoardGame[] = [
     "categories": [
       "Standalone"
     ],
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 60,
+    "complexity": "Light-Medium"
   },
   {
     "id": "7-wonders-duel-agora",
@@ -131,7 +156,8 @@ export const GAMES: BoardGame[] = [
       "Expansion"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=kAZxJTqFgSw",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Medium-Heavy"
   },
   {
     "id": "7-wonders-duel-pantheon",
@@ -148,7 +174,8 @@ export const GAMES: BoardGame[] = [
       "Expansion"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Medium-Heavy"
   },
   {
     "id": "angry-indians",
@@ -157,7 +184,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/angry-indians.webp",
     "minPlayers": 2,
     "maxPlayers": 8,
-    "playingTime": 45,
+    "playingTime": 30,
     "yearPublished": 2022,
     "bggId": "362639",
     "bggRating": 7,
@@ -165,7 +192,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "azul",
@@ -182,25 +210,21 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=cI7UuD5Zp3w",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 45,
+    "complexity": "Easy"
   },
   {
     "id": "bollywood-showdown",
     "name": "Bollywood Showdown",
     "owner": "Dharitri Cafe",
     "thumbnail": "/thumbnails/bollywood-showdown.webp",
-    "source": "custom"
-  },
-  {
-    "id": "canvas",
-    "name": "Canvas",
-    "owner": "Dharitri Cafe",
-    "thumbnail": "/thumbnails/canvas.webp",
-    "yearPublished": 2021,
-    "bggId": "290236",
-    "bggRating": 7.2,
-    "videoUrl": "https://www.youtube.com/watch?v=kAZxJTqFgSw",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 2,
+    "maxPlayers": 10,
+    "playingTime": 20,
+    "complexity": "Easy"
   },
   {
     "id": "cards-against-humanity",
@@ -217,7 +241,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=J8RWBooJivg",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "cascadia",
@@ -234,7 +259,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=XsP6LvZQpLk",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 45,
+    "complexity": "Light-Medium"
   },
   {
     "id": "catan",
@@ -243,7 +271,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/catan.webp",
     "minPlayers": 3,
     "maxPlayers": 4,
-    "playingTime": 120,
+    "playingTime": 90,
     "yearPublished": 1995,
     "bggId": "13",
     "bggRating": 7.1,
@@ -251,7 +279,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=kw8drL0G2p4",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 60,
+    "maxPlayTime": 120,
+    "complexity": "Light-Medium"
   },
   {
     "id": "chai-garam",
@@ -260,7 +291,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/chai-garam.webp",
     "minPlayers": 2,
     "maxPlayers": 4,
-    "playingTime": 60,
+    "playingTime": 45,
     "yearPublished": 2021,
     "bggId": "345408",
     "bggRating": 7.3,
@@ -268,7 +299,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=9M5_B9jmxvQ",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "chatpate",
@@ -276,7 +308,11 @@ export const GAMES: BoardGame[] = [
     "owner": "Dharitri Cafe",
     "thumbnail": "/thumbnails/chatpate.webp",
     "videoUrl": "https://www.youtube.com/watch?v=3snHEMIlGBI",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "playingTime": 20,
+    "complexity": "Easy"
   },
   {
     "id": "chess",
@@ -293,23 +329,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=fKxG8KjH1MH",
-    "source": "custom"
-  },
-  {
-    "id": "chutes-and-ladders",
-    "name": "Chutes and Ladders",
-    "owner": "Parag",
-    "thumbnail": "/thumbnails/chutes-and-ladders.webp",
-    "minPlayers": 2,
-    "maxPlayers": 6,
-    "playingTime": 30,
-    "bggId": "5432",
-    "bggRating": 2.9,
-    "categories": [
-      "Standalone"
-    ],
-    "videoUrl": "https://www.youtube.com/watch?v=3snHEMIlGBI",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Heavy"
   },
   {
     "id": "clank-a-deck-building-adventure",
@@ -326,7 +347,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=lPlBDZnxHQA",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 60,
+    "complexity": "Light-Medium"
   },
   {
     "id": "codenames",
@@ -343,7 +367,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=J8RWBooJivg",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "coup",
@@ -354,7 +379,11 @@ export const GAMES: BoardGame[] = [
     "bggId": "131357",
     "bggRating": 7,
     "videoUrl": "https://www.youtube.com/watch?v=lPlBDZnxHQA",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "playingTime": 15,
+    "complexity": "Easy"
   },
   {
     "id": "dominion",
@@ -371,7 +400,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=52Yf3EmsAWE",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "flamecraft",
@@ -388,7 +418,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=Fj-cSmU7v_Q",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "flamecraft-duals",
@@ -397,7 +428,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/flamecraft-duals.webp",
     "minPlayers": 1,
     "maxPlayers": 2,
-    "playingTime": 45,
+    "playingTime": 30,
     "yearPublished": 2025,
     "bggId": "439305",
     "bggRating": 7.9,
@@ -405,7 +436,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=xm4FbFySIvY",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "fletter",
@@ -422,7 +454,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=q1OSR4EYQNo",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "great-shakespearean-deaths-card-game",
@@ -439,12 +472,13 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=FkuqYtE1rw0",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "harmonies",
     "name": "Harmonies",
-    "owner": "Dharitri Cafe & Parag",
+    "owner": "Parag",
     "thumbnail": "/thumbnails/harmonies.webp",
     "minPlayers": 1,
     "maxPlayers": 4,
@@ -456,16 +490,19 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=NlygiFc_xNY",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 45,
+    "complexity": "Light-Medium"
   },
   {
     "id": "hero-s-realms",
     "name": "Hero's Realms",
     "owner": "Parag",
     "thumbnail": "/thumbnails/hero-s-realms.webp",
-    "minPlayers": 1,
-    "maxPlayers": 2,
-    "playingTime": 60,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playingTime": 20,
     "yearPublished": 2016,
     "bggId": "198994",
     "bggRating": 7.5,
@@ -473,7 +510,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=g4boAtA9p3w",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "jaipur",
@@ -490,7 +528,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=NlygiFc_xNY",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "just-one",
@@ -499,7 +538,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/just-one.webp",
     "minPlayers": 3,
     "maxPlayers": 7,
-    "playingTime": 60,
+    "playingTime": 20,
     "yearPublished": 2018,
     "bggId": "254640",
     "bggRating": 7.6,
@@ -507,7 +546,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=kAZxJTqFgSw",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "keep-talking-and-nobody-explodes",
@@ -522,7 +562,8 @@ export const GAMES: BoardGame[] = [
       "Cooperative"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=1t5o68A0K6A",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "kingdomino",
@@ -531,7 +572,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/kingdomino.webp",
     "minPlayers": 2,
     "maxPlayers": 4,
-    "playingTime": 25,
+    "playingTime": 20,
     "yearPublished": 2016,
     "bggId": "204583",
     "bggRating": 7.3,
@@ -539,7 +580,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "lakshadweep",
@@ -556,7 +598,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "loot",
@@ -573,7 +616,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "masala-lab",
@@ -582,7 +626,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/masala-lab.webp",
     "minPlayers": 2,
     "maxPlayers": 4,
-    "playingTime": 60,
+    "playingTime": 45,
     "yearPublished": 2024,
     "bggId": "400573",
     "bggRating": 7.7,
@@ -590,7 +634,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "mind-the-gap",
@@ -598,8 +643,8 @@ export const GAMES: BoardGame[] = [
     "owner": "Parag",
     "thumbnail": "/thumbnails/mind-the-gap.webp",
     "minPlayers": 2,
-    "maxPlayers": 99,
-    "playingTime": 60,
+    "maxPlayers": 10,
+    "playingTime": 45,
     "yearPublished": 2020,
     "bggId": "323377",
     "bggRating": 5.7,
@@ -607,7 +652,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=lPlBDZnxHQA",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "mysterium-park",
@@ -616,7 +662,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/mysterium-park.webp",
     "minPlayers": 2,
     "maxPlayers": 6,
-    "playingTime": 45,
+    "playingTime": 30,
     "yearPublished": 2020,
     "bggId": "301767",
     "bggRating": 7,
@@ -624,7 +670,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "next-station-london",
@@ -633,7 +680,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/next-station-london.webp",
     "minPlayers": 1,
     "maxPlayers": 4,
-    "playingTime": 30,
+    "playingTime": 25,
     "yearPublished": 2022,
     "bggId": "353545",
     "bggRating": 7.4,
@@ -641,7 +688,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=xm4FbFySIvY",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "othello",
@@ -658,7 +706,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=q1OSR4EYQNo",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "pachisi",
@@ -666,7 +715,7 @@ export const GAMES: BoardGame[] = [
     "owner": "Parag",
     "thumbnail": "/thumbnails/pachisi.webp",
     "minPlayers": 2,
-    "maxPlayers": 6,
+    "maxPlayers": 4,
     "playingTime": 30,
     "yearPublished": 400,
     "bggId": "2136",
@@ -675,14 +724,19 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=FkuqYtE1rw0",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "playing-cards",
     "name": "Playing Cards",
     "owner": "Dharitri Cafe",
     "thumbnail": "/thumbnails/playing-cards.webp",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 1,
+    "maxPlayers": 8,
+    "playingTime": 20,
+    "complexity": "Easy"
   },
   {
     "id": "risk-strike",
@@ -699,7 +753,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=l-AyukgblK4",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "sagrada",
@@ -716,7 +771,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=g4boAtA9p3w",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 45,
+    "complexity": "Light-Medium"
   },
   {
     "id": "scattergories",
@@ -733,7 +791,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=NlygiFc_xNY",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "scrabble",
@@ -750,7 +809,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=kAZxJTqFgSw",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "sea-salt-paper-extra-pepper",
@@ -759,7 +819,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/sea-salt-paper.webp",
     "minPlayers": 2,
     "maxPlayers": 4,
-    "playingTime": 45,
+    "playingTime": 30,
     "yearPublished": 2025,
     "bggId": "442250",
     "bggRating": 8,
@@ -767,7 +827,8 @@ export const GAMES: BoardGame[] = [
       "Expansion"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "sequence",
@@ -784,7 +845,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "shasn",
@@ -801,7 +863,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=FkuqYtE1rw0",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 90,
+    "maxPlayTime": 120,
+    "complexity": "Medium-Heavy"
   },
   {
     "id": "sky-team",
@@ -818,7 +883,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=J8RWBooJivg",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "splendor",
@@ -835,7 +901,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=XsP6LvZQpLk",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "splendor-duel",
@@ -852,7 +919,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=9M5_B9jmxvQ",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "spot-it",
@@ -869,7 +937,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=3snHEMIlGBI",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "taboo",
@@ -886,7 +955,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "taco-cat-goat-cheese-pizza",
@@ -895,7 +965,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/taco-cat-goat-cheese-pizza.webp",
     "minPlayers": 2,
     "maxPlayers": 8,
-    "playingTime": 30,
+    "playingTime": 15,
     "yearPublished": 2018,
     "bggId": "253664",
     "bggRating": 6.5,
@@ -903,7 +973,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "terraforming-mars",
@@ -920,7 +991,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=q1OSR4EYQNo",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Heavy"
   },
   {
     "id": "the-crew-mission-deep-sea",
@@ -937,7 +1009,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "the-game-of-life",
@@ -954,7 +1027,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=7u2q43FvO4A",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "the-lord-of-the-rings-duel-for-middle-earth",
@@ -971,7 +1045,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=XsP6LvZQpLk",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "the-mind",
@@ -988,7 +1063,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=3snHEMIlGBI",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "ticket-to-ride",
@@ -997,7 +1073,7 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/ticket-to-ride.webp",
     "minPlayers": 2,
     "maxPlayers": 5,
-    "playingTime": 60,
+    "playingTime": 45,
     "yearPublished": 2004,
     "bggId": "9209",
     "bggRating": 7.4,
@@ -1005,7 +1081,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=FkuqYtE1rw0",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 30,
+    "maxPlayTime": 60,
+    "complexity": "Light-Medium"
   },
   {
     "id": "trio",
@@ -1016,7 +1095,11 @@ export const GAMES: BoardGame[] = [
     "bggId": "352515",
     "bggRating": 7.4,
     "videoUrl": "https://www.youtube.com/watch?v=9M5_B9jmxvQ",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 3,
+    "maxPlayers": 6,
+    "playingTime": 15,
+    "complexity": "Easy"
   },
   {
     "id": "ultimate-werewolf",
@@ -1027,14 +1110,18 @@ export const GAMES: BoardGame[] = [
     "bggId": "152242",
     "bggRating": 7,
     "videoUrl": "https://www.youtube.com/watch?v=XsP6LvZQpLk",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 5,
+    "maxPlayers": 75,
+    "playingTime": 30,
+    "complexity": "Easy"
   },
   {
     "id": "uninvited-guests-at-a-wedding",
     "name": "Uninvited Guests at a Wedding",
     "owner": "Parag",
     "thumbnail": "/thumbnails/uninvited-guests-at-a-wedding.webp",
-    "minPlayers": 2,
+    "minPlayers": 4,
     "maxPlayers": 8,
     "playingTime": 30,
     "yearPublished": 2025,
@@ -1044,7 +1131,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=l-AyukgblK4",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "uno-classic",
@@ -1055,7 +1143,11 @@ export const GAMES: BoardGame[] = [
     "bggId": "2223",
     "bggRating": 5.5,
     "videoUrl": "https://www.youtube.com/watch?v=FkuqYtE1rw0",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 2,
+    "maxPlayers": 10,
+    "playingTime": 30,
+    "complexity": "Easy"
   },
   {
     "id": "uno-flip",
@@ -1066,7 +1158,11 @@ export const GAMES: BoardGame[] = [
     "bggId": "271460",
     "bggRating": 6.3,
     "videoUrl": "https://www.youtube.com/watch?v=l-AyukgblK4",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 2,
+    "maxPlayers": 10,
+    "playingTime": 30,
+    "complexity": "Easy"
   },
   {
     "id": "uno-show-em-no-mercy",
@@ -1077,7 +1173,11 @@ export const GAMES: BoardGame[] = [
     "bggId": "399088",
     "bggRating": 6.1,
     "videoUrl": "https://www.youtube.com/watch?v=g4boAtA9p3w",
-    "source": "custom"
+    "source": "custom",
+    "minPlayers": 2,
+    "maxPlayers": 6,
+    "playingTime": 30,
+    "complexity": "Easy"
   },
   {
     "id": "bomb-busters",
@@ -1093,7 +1193,8 @@ export const GAMES: BoardGame[] = [
     "categories": [
       "Standalone"
     ],
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Light-Medium"
   },
   {
     "id": "everdell",
@@ -1110,7 +1211,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=qT3_Gipj71k",
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 40,
+    "maxPlayTime": 80,
+    "complexity": "Medium-Heavy"
   },
   {
     "id": "maskmen",
@@ -1126,7 +1230,8 @@ export const GAMES: BoardGame[] = [
     "categories": [
       "Standalone"
     ],
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "secret-hitler",
@@ -1143,7 +1248,8 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "videoUrl": "https://www.youtube.com/watch?v=mbGXIDYbgcw",
-    "source": "custom"
+    "source": "custom",
+    "complexity": "Easy"
   },
   {
     "id": "yudhbhoomi",
@@ -1152,13 +1258,16 @@ export const GAMES: BoardGame[] = [
     "thumbnail": "/thumbnails/yudhbhoomi.webp",
     "minPlayers": 1,
     "maxPlayers": 4,
-    "playingTime": 120,
+    "playingTime": 90,
     "yearPublished": 2019,
     "bggId": "299726",
     "bggRating": 7.2,
     "categories": [
       "Standalone"
     ],
-    "source": "custom"
+    "source": "custom",
+    "minPlayTime": 60,
+    "maxPlayTime": 120,
+    "complexity": "Medium-Heavy"
   }
 ];

@@ -9,7 +9,13 @@ import { HomeView } from './components/HomeView';
 import { MeetupsView } from './components/MeetupsView';
 import { JoinDialog } from './components/JoinDialog';
 import { GameDetailDialog } from './components/GameDetailDialog';
-import { BoardGame, OwnerFilter } from './types';
+import {
+  BoardGame,
+  OwnerFilter,
+  PlayerCountFilter,
+  DurationFilter,
+  ComplexityFilter,
+} from './types';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabType>(() => {
@@ -24,10 +30,16 @@ export default function App() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [ownerFilter, setOwnerFilter] = useState<OwnerFilter>('all');
+  const [playerFilter, setPlayerFilter] = useState<PlayerCountFilter>('all');
+  const [durationFilter, setDurationFilter] = useState<DurationFilter>('all');
+  const [complexityFilter, setComplexityFilter] = useState<ComplexityFilter>('all');
 
   const handleResetFilters = () => {
     setSearchQuery('');
     setOwnerFilter('all');
+    setPlayerFilter('all');
+    setDurationFilter('all');
+    setComplexityFilter('all');
   };
 
   useEffect(() => {
@@ -77,6 +89,30 @@ export default function App() {
       if (!game.owner.toLowerCase().includes('dharitri')) return false;
     }
 
+    if (playerFilter !== 'all') {
+      const min = game.minPlayers;
+      const max = game.maxPlayers;
+      if (!min || !max) return false;
+      if (playerFilter === '6+') {
+        if (max < 6) return false;
+      } else {
+        const count = parseInt(playerFilter, 10);
+        if (count < min || count > max) return false;
+      }
+    }
+
+    if (durationFilter !== 'all') {
+      const time = game.playingTime ?? game.maxPlayTime ?? game.minPlayTime;
+      if (!time) return false;
+      if (durationFilter === 'short' && time > 30) return false;
+      if (durationFilter === 'medium' && (time <= 30 || time > 60)) return false;
+      if (durationFilter === 'long' && time <= 60) return false;
+    }
+
+    if (complexityFilter !== 'all') {
+      if (game.complexity !== complexityFilter) return false;
+    }
+
     return true;
   }).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -112,6 +148,13 @@ export default function App() {
               onSearchChange={setSearchQuery}
               ownerFilter={ownerFilter}
               onOwnerFilterChange={setOwnerFilter}
+              playerFilter={playerFilter}
+              onPlayerFilterChange={setPlayerFilter}
+              durationFilter={durationFilter}
+              onDurationFilterChange={setDurationFilter}
+              complexityFilter={complexityFilter}
+              onComplexityFilterChange={setComplexityFilter}
+              onResetFilters={handleResetFilters}
               totalGamesCount={games.length}
               filteredGamesCount={filteredGames.length}
             />

@@ -1,7 +1,8 @@
 import React from 'react';
-import { Star, Dices, MessageCircle } from 'lucide-react';
+import { Star, Dices, MessageCircle, Users, Clock } from 'lucide-react';
 import { BoardGame } from '../types';
 import { trackEvent } from '../lib/analytics';
+import { formatPlayerCount, formatDuration, getComplexityBadgeClasses } from '../lib/gameStats';
 
 export interface GameCardProps {
   key?: React.Key;
@@ -13,6 +14,16 @@ export function GameCard({ game, onSelectGame }: GameCardProps) {
   const isMultiple = game.ownerType === 'multiple' || game.owner.includes('&');
   const isParag = !isMultiple && (game.ownerType === 'parag' || game.owner.toLowerCase().includes('parag'));
   const isDharitri = !isMultiple && (game.ownerType === 'dharitri' || game.owner.toLowerCase().includes('dharitri'));
+
+  const getAvailabilityLabel = (owner: string) => {
+    const lower = owner.toLowerCase();
+    const hasParag = lower.includes('parag');
+    const hasDharitri = lower.includes('dharitri');
+    if (hasParag && hasDharitri) return 'Play at Cafe & Meetups';
+    if (hasParag) return 'Meetups only';
+    if (hasDharitri) return 'Play at Cafe';
+    return `Play at: ${owner}`;
+  };
 
   const ownerDotColor = isMultiple
     ? 'bg-purple-600'
@@ -92,17 +103,43 @@ export function GameCard({ game, onSelectGame }: GameCardProps) {
                 {game.owners.map((o, idx) => {
                   return (
                     <span key={idx} className="inline-flex items-center gap-1 font-medium text-neutral-700 truncate">
-                      <span className="truncate">{o.name.replace(/\s*\(reachparag\)/i, '')}</span>
+                      <span className="truncate">{getAvailabilityLabel(o.name)}</span>
                     </span>
                   );
                 })}
               </div>
             ) : (
               <span className="inline-flex items-center gap-1.5 font-medium text-neutral-700 truncate">
-                <span className="truncate">Play at: {game.owner}</span>
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${ownerDotColor}`} />
+                <span className="truncate">{getAvailabilityLabel(game.owner)}</span>
               </span>
             )}
           </div>
+
+          {/* Player Count, Duration & Complexity */}
+          {(formatPlayerCount(game) || formatDuration(game) || game.complexity) && (
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[10px] sm:text-[11px] text-neutral-500">
+              {formatPlayerCount(game) && (
+                <span className="inline-flex items-center gap-1" title="Players">
+                  <Users className="w-3 h-3 text-neutral-400 shrink-0" />
+                  <span>{formatPlayerCount(game)}</span>
+                </span>
+              )}
+              {formatDuration(game) && (
+                <span className="inline-flex items-center gap-1" title="Play time">
+                  <Clock className="w-3 h-3 text-neutral-400 shrink-0" />
+                  <span>{formatDuration(game)}</span>
+                </span>
+              )}
+              {game.complexity && (
+                <span
+                  className={`inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-medium leading-none ${getComplexityBadgeClasses(game.complexity)}`}
+                >
+                  {game.complexity}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

@@ -4,6 +4,8 @@ export interface GameOwnerInfo {
   note?: string;
 }
 
+export type ComplexityLevel = 'Easy' | 'Light-Medium' | 'Medium-Heavy' | 'Heavy';
+
 export interface BoardGame {
   id: string;
   name: string;
@@ -16,12 +18,13 @@ export interface BoardGame {
   playingTime?: number;
   minPlayTime?: number;
   maxPlayTime?: number;
-  yearPublished?: number;
+  yearPublished?: number | string;
   image?: string;
   thumbnail?: string;
   bggId?: string;
   bggRating?: number;
   bggWeight?: number;
+  complexity?: ComplexityLevel;
   categories?: string[];
   mechanics?: string[];
   description?: string;
@@ -31,6 +34,9 @@ export interface BoardGame {
 }
 
 export type OwnerFilter = 'all' | 'parag' | 'dharitri' | 'other';
+export type PlayerCountFilter = 'all' | '1' | '2' | '3' | '4' | '5' | '6+';
+export type DurationFilter = 'all' | 'short' | 'medium' | 'long';
+export type ComplexityFilter = 'all' | ComplexityLevel;
 export type ViewMode = 'grid' | 'table';
 export type SortOption = 'name-asc' | 'name-desc' | 'rating-desc' | 'playtime-asc' | 'players-asc' | 'year-desc';
 
