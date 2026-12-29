@@ -2,6 +2,28 @@ import { BoardGame } from "../types";
 
 export const GAMES: BoardGame[] = [
   {
+    "id": "pandemic",
+    "name": "Pandemic",
+    "owner": "Parag",
+    "thumbnail": "/thumbnails/pandemic.webp",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "playingTime": 45,
+    "yearPublished": 2008,
+    "bggId": "30549",
+    "bggRating": 7.5,
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Co-op",
+      "Strategy"
+    ],
+    "categories": [
+      "Standalone"
+    ],
+    "description": "Work together as a team of specialists to contain outbreaks and discover cures for four deadly diseases before they overwhelm the world.",
+    "source": "custom"
+  },
+  {
     "id": "cats-from-hell",
     "name": "Cats from Hell",
     "owner": "Parag",
