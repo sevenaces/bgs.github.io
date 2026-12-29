@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { X, Copy, Check, MessageCircle, ExternalLink } from 'lucide-react';
 import { trackEvent } from '../lib/analytics';
@@ -12,6 +12,20 @@ const WHATSAPP_LINK = 'https://chat.whatsapp.com/J8JQz88u0lL0AFTniFGLbk';
 
 export function JoinDialog({ isOpen, onClose }: JoinDialogProps) {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -29,14 +43,18 @@ export function JoinDialog({ isOpen, onClose }: JoinDialogProps) {
   return (
     <div
       id="join-dialog-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={onClose}
     >
       <div
         id="join-dialog-content"
-        className="bg-white rounded-xl border border-neutral-200 max-w-md w-full p-6 shadow-xl relative"
+        className="mobile-bottom-sheet bg-white rounded-t-2xl sm:rounded-xl border-t sm:border border-neutral-200 w-full sm:max-w-md p-5 sm:p-6 pt-3 sm:pt-6 shadow-xl relative max-h-[88vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Mobile Bottom Sheet Handle */}
+        <div className="sm:hidden flex justify-center pb-3">
+          <div className="w-10 h-1 rounded-full bg-neutral-300" />
+        </div>
         <button
           id="btn-close-join-dialog"
           onClick={onClose}

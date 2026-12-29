@@ -1,7 +1,6 @@
 import React from 'react';
-import { Star, Dices, MessageCircle, Users, Clock } from 'lucide-react';
+import { Star, Dices, Users, Clock } from 'lucide-react';
 import { BoardGame } from '../types';
-import { trackEvent } from '../lib/analytics';
 import { formatPlayerCount, formatDuration, getComplexityBadgeClasses } from '../lib/gameStats';
 
 export interface GameCardProps {
@@ -32,17 +31,6 @@ export function GameCard({ game, onSelectGame }: GameCardProps) {
     : isDharitri
     ? 'bg-emerald-600'
     : 'bg-purple-600';
-
-  const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/J8JQz88u0lL0AFTniFGLbk';
-
-  const handleFindPlayersClick = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    trackEvent('find_players_click', {
-      game_name: game.name,
-      game_id: game.id,
-      view: 'grid',
-    });
-  };
 
   const handleCardClick = () => {
     if (onSelectGame) {
@@ -141,21 +129,6 @@ export function GameCard({ game, onSelectGame }: GameCardProps) {
             </div>
           )}
         </div>
-      </div>
-
-      {/* CTA Button */}
-      <div className="p-2.5 sm:p-3.5 pt-0">
-        <a
-          id={`btn-find-players-${game.id}`}
-          href={WHATSAPP_GROUP_URL}
-          onClick={handleFindPlayersClick}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-full flex items-center justify-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2 sm:px-3 bg-neutral-50 hover:bg-neutral-100 text-neutral-800 hover:text-neutral-900 border border-neutral-200 rounded-lg text-[11px] sm:text-xs font-semibold transition-colors shadow-2xs whitespace-nowrap"
-        >
-          <MessageCircle className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-emerald-600 shrink-0" />
-          <span>Find players</span>
-        </a>
       </div>
     </div>
   );

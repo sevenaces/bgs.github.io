@@ -108,7 +108,7 @@ export function GameTable({ games }: GameTableProps) {
 
                   {/* Year */}
                   <td className="py-2.5 px-3.5 text-center text-neutral-500 text-[11px]">
-                    {game.yearPublished || '—'}
+                    {game.yearPublished || '-'}
                   </td>
 
                   {/* Rating */}
@@ -119,7 +119,7 @@ export function GameTable({ games }: GameTableProps) {
                         {game.bggRating}
                       </span>
                     ) : (
-                      <span className="text-neutral-300 text-xs">—</span>
+                      <span className="text-neutral-300 text-xs">-</span>
                     )}
                   </td>
 

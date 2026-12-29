@@ -14,7 +14,10 @@ export const GAMES: BoardGame[] = [
     ],
     "description": "A chaotic card game by Foxnut Studios where you try to complete everyday chores while other players unleash mischievous cats to sabotage your day.",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "pookalam-the-kings-welcome",
@@ -32,7 +35,11 @@ export const GAMES: BoardGame[] = [
     ],
     "description": "Inspired by Onam, the traditional harvest festival of Kerala, draft and layer flower cards to strategically build a vibrant pookalam flower carpet to welcome King Mahabali.",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "ticket-to-ride-europe",
@@ -51,7 +58,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 60,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "survive-the-island",
@@ -68,7 +79,11 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Party"
+    ]
   },
   {
     "id": "grab-that-dino",
@@ -85,7 +100,10 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "khau-gali",
@@ -102,7 +120,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 15,
     "maxPlayTime": 25,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "7-wonders-duel",
@@ -120,7 +142,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=NlygiFc_xNY",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "heat",
@@ -139,7 +164,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 60,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy",
+      "Family"
+    ]
   },
   {
     "id": "7-wonders-duel-agora",
@@ -157,7 +186,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=kAZxJTqFgSw",
     "source": "custom",
-    "complexity": "Medium-Heavy"
+    "complexity": "Medium-Heavy",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "7-wonders-duel-pantheon",
@@ -175,7 +207,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
     "source": "custom",
-    "complexity": "Medium-Heavy"
+    "complexity": "Medium-Heavy",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "angry-indians",
@@ -193,7 +228,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "azul",
@@ -213,7 +251,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 45,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "bollywood-showdown",
@@ -224,7 +266,10 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 2,
     "maxPlayers": 10,
     "playingTime": 20,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "cards-against-humanity",
@@ -242,7 +287,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=J8RWBooJivg",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "cascadia",
@@ -262,7 +310,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 45,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "catan",
@@ -282,7 +334,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 60,
     "maxPlayTime": 120,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy",
+      "Family"
+    ]
   },
   {
     "id": "chai-garam",
@@ -300,7 +356,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=9M5_B9jmxvQ",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "chatpate",
@@ -312,7 +372,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 2,
     "maxPlayers": 6,
     "playingTime": 20,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "chess",
@@ -330,7 +394,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=fKxG8KjH1MH",
     "source": "custom",
-    "complexity": "Heavy"
+    "complexity": "Heavy",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "clank-a-deck-building-adventure",
@@ -350,7 +417,10 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 60,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "codenames",
@@ -368,7 +438,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=J8RWBooJivg",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "coup",
@@ -383,7 +456,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 2,
     "maxPlayers": 6,
     "playingTime": 15,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Bluffing"
+    ]
   },
   {
     "id": "dominion",
@@ -401,7 +478,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=52Yf3EmsAWE",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "flamecraft",
@@ -419,7 +499,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=Fj-cSmU7v_Q",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "flamecraft-duals",
@@ -437,7 +521,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=xm4FbFySIvY",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "fletter",
@@ -455,7 +543,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=q1OSR4EYQNo",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Party"
+    ]
   },
   {
     "id": "great-shakespearean-deaths-card-game",
@@ -473,7 +565,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=FkuqYtE1rw0",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "harmonies",
@@ -493,7 +588,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 45,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "hero-s-realms",
@@ -511,7 +610,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=g4boAtA9p3w",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "jaipur",
@@ -529,7 +631,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=NlygiFc_xNY",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "just-one",
@@ -547,7 +653,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=kAZxJTqFgSw",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Co-op"
+    ]
   },
   {
     "id": "keep-talking-and-nobody-explodes",
@@ -563,7 +673,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=1t5o68A0K6A",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Co-op",
+      "Party"
+    ]
   },
   {
     "id": "kingdomino",
@@ -581,7 +695,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family"
+    ]
   },
   {
     "id": "lakshadweep",
@@ -599,7 +716,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "loot",
@@ -617,7 +738,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Party"
+    ]
   },
   {
     "id": "masala-lab",
@@ -635,7 +760,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "mind-the-gap",
@@ -653,7 +782,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=lPlBDZnxHQA",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "mysterium-park",
@@ -671,7 +804,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Co-op"
+    ]
   },
   {
     "id": "next-station-london",
@@ -689,7 +825,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=xm4FbFySIvY",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family"
+    ]
   },
   {
     "id": "othello",
@@ -707,7 +846,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=q1OSR4EYQNo",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy",
+      "Family"
+    ]
   },
   {
     "id": "pachisi",
@@ -725,7 +868,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=FkuqYtE1rw0",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family"
+    ]
   },
   {
     "id": "playing-cards",
@@ -736,7 +882,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 1,
     "maxPlayers": 8,
     "playingTime": 20,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Party"
+    ]
   },
   {
     "id": "risk-strike",
@@ -754,7 +904,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=l-AyukgblK4",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "sagrada",
@@ -774,7 +928,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 45,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "scattergories",
@@ -792,7 +950,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=NlygiFc_xNY",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "scrabble",
@@ -810,7 +972,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=kAZxJTqFgSw",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "sea-salt-paper-extra-pepper",
@@ -828,7 +994,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=WUTc1AF3a0I",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "sequence",
@@ -846,7 +1016,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family"
+    ]
   },
   {
     "id": "shasn",
@@ -866,7 +1039,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 90,
     "maxPlayTime": 120,
-    "complexity": "Medium-Heavy"
+    "complexity": "Medium-Heavy",
+    "vibes": [
+      "Strategy",
+      "Bluffing"
+    ]
   },
   {
     "id": "sky-team",
@@ -884,7 +1061,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=J8RWBooJivg",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Co-op",
+      "Strategy"
+    ]
   },
   {
     "id": "splendor",
@@ -902,7 +1083,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=XsP6LvZQpLk",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "splendor-duel",
@@ -920,7 +1105,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=9M5_B9jmxvQ",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "spot-it",
@@ -938,7 +1126,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=3snHEMIlGBI",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "taboo",
@@ -956,7 +1148,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party"
+    ]
   },
   {
     "id": "taco-cat-goat-cheese-pizza",
@@ -974,7 +1169,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=oihdM_Rj44g",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "terraforming-mars",
@@ -992,7 +1191,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=q1OSR4EYQNo",
     "source": "custom",
-    "complexity": "Heavy"
+    "complexity": "Heavy",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "the-crew-mission-deep-sea",
@@ -1010,7 +1212,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=QUBXDnY18n0",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Co-op",
+      "Strategy"
+    ]
   },
   {
     "id": "the-game-of-life",
@@ -1028,7 +1234,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=7u2q43FvO4A",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Family"
+    ]
   },
   {
     "id": "the-lord-of-the-rings-duel-for-middle-earth",
@@ -1046,7 +1255,10 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=XsP6LvZQpLk",
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "the-mind",
@@ -1064,7 +1276,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=3snHEMIlGBI",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Co-op",
+      "Party"
+    ]
   },
   {
     "id": "ticket-to-ride",
@@ -1084,7 +1300,11 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 30,
     "maxPlayTime": 60,
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Family",
+      "Strategy"
+    ]
   },
   {
     "id": "trio",
@@ -1099,7 +1319,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 3,
     "maxPlayers": 6,
     "playingTime": 15,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "ultimate-werewolf",
@@ -1114,7 +1338,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 5,
     "maxPlayers": 75,
     "playingTime": 30,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Bluffing"
+    ]
   },
   {
     "id": "uninvited-guests-at-a-wedding",
@@ -1132,7 +1360,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=l-AyukgblK4",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Bluffing"
+    ]
   },
   {
     "id": "uno-classic",
@@ -1147,7 +1379,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 2,
     "maxPlayers": 10,
     "playingTime": 30,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "uno-flip",
@@ -1162,7 +1398,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 2,
     "maxPlayers": 10,
     "playingTime": 30,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "uno-show-em-no-mercy",
@@ -1177,7 +1417,11 @@ export const GAMES: BoardGame[] = [
     "minPlayers": 2,
     "maxPlayers": 6,
     "playingTime": 30,
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "bomb-busters",
@@ -1194,7 +1438,11 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "source": "custom",
-    "complexity": "Light-Medium"
+    "complexity": "Light-Medium",
+    "vibes": [
+      "Co-op",
+      "Strategy"
+    ]
   },
   {
     "id": "everdell",
@@ -1214,7 +1462,10 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 40,
     "maxPlayTime": 80,
-    "complexity": "Medium-Heavy"
+    "complexity": "Medium-Heavy",
+    "vibes": [
+      "Strategy"
+    ]
   },
   {
     "id": "maskmen",
@@ -1231,7 +1482,11 @@ export const GAMES: BoardGame[] = [
       "Standalone"
     ],
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Family"
+    ]
   },
   {
     "id": "secret-hitler",
@@ -1249,7 +1504,11 @@ export const GAMES: BoardGame[] = [
     ],
     "videoUrl": "https://www.youtube.com/watch?v=mbGXIDYbgcw",
     "source": "custom",
-    "complexity": "Easy"
+    "complexity": "Easy",
+    "vibes": [
+      "Party",
+      "Bluffing"
+    ]
   },
   {
     "id": "yudhbhoomi",
@@ -1268,6 +1527,9 @@ export const GAMES: BoardGame[] = [
     "source": "custom",
     "minPlayTime": 60,
     "maxPlayTime": 120,
-    "complexity": "Medium-Heavy"
+    "complexity": "Medium-Heavy",
+    "vibes": [
+      "Strategy"
+    ]
   }
 ];

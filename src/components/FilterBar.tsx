@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { Search, X, SlidersHorizontal, Users, Clock, Brain } from 'lucide-react';
+import { Search, X, SlidersHorizontal, Users, Clock, Brain, Sparkles } from 'lucide-react';
 import {
   OwnerFilter,
   PlayerCountFilter,
   DurationFilter,
   ComplexityFilter,
+  VibeFilter,
 } from '../types';
 
 interface FilterBarProps {
@@ -18,6 +19,8 @@ interface FilterBarProps {
   onDurationFilterChange: (val: DurationFilter) => void;
   complexityFilter: ComplexityFilter;
   onComplexityFilterChange: (val: ComplexityFilter) => void;
+  vibeFilter: VibeFilter;
+  onVibeFilterChange: (val: VibeFilter) => void;
   onResetFilters: () => void;
   totalGamesCount?: number;
   filteredGamesCount?: number;
@@ -34,6 +37,8 @@ export function FilterBar({
   onDurationFilterChange,
   complexityFilter,
   onComplexityFilterChange,
+  vibeFilter,
+  onVibeFilterChange,
   onResetFilters,
   totalGamesCount,
   filteredGamesCount,
@@ -43,7 +48,8 @@ export function FilterBar({
   const activeAdvancedCount =
     (playerFilter !== 'all' ? 1 : 0) +
     (durationFilter !== 'all' ? 1 : 0) +
-    (complexityFilter !== 'all' ? 1 : 0);
+    (complexityFilter !== 'all' ? 1 : 0) +
+    (vibeFilter !== 'all' ? 1 : 0);
 
   const isFiltered = Boolean(
     searchQuery.trim() || ownerFilter !== 'all' || activeAdvancedCount > 0
@@ -213,6 +219,26 @@ export function FilterBar({
               <option value="Light-Medium">Light-Medium</option>
               <option value="Medium-Heavy">Medium-Heavy</option>
               <option value="Heavy">Heavy</option>
+            </select>
+          </label>
+
+          {/* Vibe Dropdown */}
+          <label className="inline-flex items-center gap-1.5 bg-neutral-50 border border-neutral-200 rounded-lg px-2.5 py-1.5 text-xs text-neutral-700 focus-within:border-neutral-900 focus-within:bg-white transition-colors">
+            <Sparkles className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+            <span className="text-neutral-500 font-medium">Vibe:</span>
+            <select
+              id="filter-vibe"
+              aria-label="Filter by vibe"
+              value={vibeFilter}
+              onChange={(e) => onVibeFilterChange(e.target.value as VibeFilter)}
+              className="bg-transparent font-medium text-neutral-900 focus:outline-hidden cursor-pointer pr-1"
+            >
+              <option value="all">Any</option>
+              <option value="Party">Party</option>
+              <option value="Family">Family</option>
+              <option value="Strategy">Strategy</option>
+              <option value="Co-op">Co-op</option>
+              <option value="Bluffing">Bluffing</option>
             </select>
           </label>
 

@@ -5,6 +5,7 @@ export interface GameOwnerInfo {
 }
 
 export type ComplexityLevel = 'Easy' | 'Light-Medium' | 'Medium-Heavy' | 'Heavy';
+export type GameVibe = 'Party' | 'Family' | 'Strategy' | 'Co-op' | 'Bluffing';
 
 export interface BoardGame {
   id: string;
@@ -25,6 +26,7 @@ export interface BoardGame {
   bggRating?: number;
   bggWeight?: number;
   complexity?: ComplexityLevel;
+  vibes?: GameVibe[];
   categories?: string[];
   mechanics?: string[];
   description?: string;
@@ -37,6 +39,7 @@ export type OwnerFilter = 'all' | 'parag' | 'dharitri' | 'other';
 export type PlayerCountFilter = 'all' | '1' | '2' | '3' | '4' | '5' | '6+';
 export type DurationFilter = 'all' | 'short' | 'medium' | 'long';
 export type ComplexityFilter = 'all' | ComplexityLevel;
+export type VibeFilter = 'all' | GameVibe;
 export type ViewMode = 'grid' | 'table';
 export type SortOption = 'name-asc' | 'name-desc' | 'rating-desc' | 'playtime-asc' | 'players-asc' | 'year-desc';
 

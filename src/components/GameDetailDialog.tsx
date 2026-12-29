@@ -1,5 +1,5 @@
-import React from 'react';
-import { Star, Dices, MessageCircle, MapPin, X, Users, Clock, Brain } from 'lucide-react';
+import React, { useEffect } from 'react';
+import { Star, Dices, MessageCircle, MapPin, X, Users, Clock, Brain, Sparkles } from 'lucide-react';
 import { BoardGame } from '../types';
 import { trackEvent } from '../lib/analytics';
 import { formatPlayerCount, formatDuration, getComplexityBadgeClasses } from '../lib/gameStats';
@@ -11,6 +11,20 @@ interface GameDetailDialogProps {
 }
 
 export function GameDetailDialog({ game, isOpen, onClose }: GameDetailDialogProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   if (!isOpen || !game) return null;
 
   const WHATSAPP_GROUP_URL = 'https://chat.whatsapp.com/J8JQz88u0lL0AFTniFGLbk';
@@ -31,18 +45,27 @@ export function GameDetailDialog({ game, isOpen, onClose }: GameDetailDialogProp
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+      onClick={onClose}
+    >
       <div
         id="game-detail-dialog"
-        className="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-neutral-200 animate-in zoom-in-95 duration-200 flex flex-col max-h-[90vh]"
+        onClick={(e) => e.stopPropagation()}
+        className="mobile-bottom-sheet bg-white rounded-t-2xl sm:rounded-2xl w-full sm:max-w-md overflow-hidden shadow-2xl border-t sm:border border-neutral-200 flex flex-col max-h-[88vh] sm:max-h-[90vh]"
       >
+        {/* Mobile Bottom Sheet Handle */}
+        <div className="sm:hidden flex justify-center pt-2.5 pb-1.5 bg-neutral-900 shrink-0">
+          <div className="w-10 h-1 rounded-full bg-white/30" />
+        </div>
+
         {/* Header thumbnail area - showing full picture */}
-        <div className="relative w-full bg-neutral-900 flex items-center justify-center overflow-hidden border-b border-neutral-100 max-h-[60vh]">
+        <div className="relative w-full bg-neutral-900 flex items-center justify-center overflow-hidden border-b border-neutral-100 max-h-[40vh] sm:max-h-[55vh] shrink-0">
           {game.thumbnail || game.image ? (
             <img
               src={game.thumbnail || game.image}
               alt={game.name}
-              className="w-full h-auto max-h-[60vh] object-contain mx-auto"
+              className="w-full h-auto max-h-[40vh] sm:max-h-[55vh] object-contain mx-auto"
               referrerPolicy="no-referrer"
             />
           ) : (
@@ -122,7 +145,7 @@ export function GameDetailDialog({ game, isOpen, onClose }: GameDetailDialogProp
                   <span>Players</span>
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-neutral-900 mt-1">
-                  {formatPlayerCount(game) || '—'}
+                  {formatPlayerCount(game) || '-'}
                 </div>
               </div>
 
@@ -132,7 +155,7 @@ export function GameDetailDialog({ game, isOpen, onClose }: GameDetailDialogProp
                   <span>Duration</span>
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-neutral-900 mt-1">
-                  {formatDuration(game) || '—'}
+                  {formatDuration(game) || '-'}
                 </div>
               </div>
 
@@ -149,10 +172,28 @@ export function GameDetailDialog({ game, isOpen, onClose }: GameDetailDialogProp
                       {game.complexity}
                     </span>
                   ) : (
-                    <span className="text-xs sm:text-sm font-semibold text-neutral-900">—</span>
+                    <span className="text-xs sm:text-sm font-semibold text-neutral-900">-</span>
                   )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* Vibes */}
+          {game.vibes && game.vibes.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-neutral-500 mr-0.5">
+                <Sparkles className="w-3 h-3 text-neutral-400" />
+                Vibe:
+              </span>
+              {game.vibes.map((vibe) => (
+                <span
+                  key={vibe}
+                  className="inline-flex items-center px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-700 border border-neutral-200 text-[11px] font-medium"
+                >
+                  {vibe}
+                </span>
+              ))}
             </div>
           )}
 
