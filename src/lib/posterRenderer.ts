@@ -408,10 +408,10 @@ function drawGameBox(
 
   ctx.save();
   if (withShadow) {
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.78)';
-    ctx.shadowBlur = Math.round(34 * scaleFactor);
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    ctx.shadowBlur = Math.round(20 * scaleFactor);
     ctx.shadowOffsetX = 0;
-    ctx.shadowOffsetY = Math.round(14 * scaleFactor);
+    ctx.shadowOffsetY = Math.round(8 * scaleFactor);
     drawRoundedRectPath(ctx, box.x, box.y, box.w, box.h, radius);
     ctx.fillStyle = '#141414';
     ctx.fill();
@@ -843,42 +843,59 @@ export async function renderPoster(
   }
 
   if (placements.length > 0) {
-    const reflectionSource = document.createElement('canvas');
-    reflectionSource.width = W;
-    reflectionSource.height = H;
-    const rsCtx = reflectionSource.getContext('2d');
+    // Pass 1: Draw flipped boxes UNBLURRED onto rawReflCanvas (so drawGameBox's clip never crops the blur)
+    const rawReflCanvas = document.createElement('canvas');
+    rawReflCanvas.width = W;
+    rawReflCanvas.height = H;
+    const rawCtx = rawReflCanvas.getContext('2d');
 
-    if (rsCtx) {
+    // Pass 2: Blur the entire rawReflCanvas freely onto reflCanvas with zero clipping
+    const reflCanvas = document.createElement('canvas');
+    reflCanvas.width = W;
+    reflCanvas.height = H;
+    const rCtx = reflCanvas.getContext('2d');
+
+    if (rawCtx && rCtx) {
+      const blurPx = Math.round(38 * s);
+      const minBoxBottom = Math.min(...placements.map((p) => p.y + p.h));
+      const reflDepth = Math.round((isTall ? 340 : isSquare ? 185 : 260) * s);
+
       for (const box of placements) {
-        drawGameBox(rsCtx, box, false, s * boxScale, config.noCropBoxes);
+        const boxBottom = box.y + box.h;
+        rawCtx.save();
+        rawCtx.translate(box.x + box.w / 2, boxBottom);
+        rawCtx.scale(1.04, -0.78);
+        drawGameBox(
+          rawCtx,
+          { ...box, x: -box.w / 2, y: -box.h },
+          false,
+          s * boxScale,
+          config.noCropBoxes
+        );
+        rawCtx.restore();
       }
 
-      const reflHeight = Math.round((isTall ? 290 : isSquare ? 150 : 220) * s);
-      const reflectionCanvas = document.createElement('canvas');
-      reflectionCanvas.width = W;
-      reflectionCanvas.height = reflHeight;
-      const rCtx = reflectionCanvas.getContext('2d');
+      rCtx.save();
+      rCtx.filter = `blur(${blurPx}px)`;
+      rCtx.drawImage(rawReflCanvas, 0, 0);
+      rCtx.restore();
 
-      if (rCtx) {
-        rCtx.save();
-        rCtx.filter = `blur(${Math.round(17 * s)}px)`;
-        rCtx.scale(1, -0.56);
-        rCtx.drawImage(reflectionSource, 0, -floorY);
-        rCtx.restore();
+      // Smooth vertical fade: no glow leaking above boxes, velvety melt down into black
+      rCtx.save();
+      rCtx.globalCompositeOperation = 'destination-in';
+      const fadeStart = Math.max(0, minBoxBottom - Math.round(50 * s));
+      const fadeEnd = Math.min(H, floorY + reflDepth);
+      const fadeGrad = rCtx.createLinearGradient(0, fadeStart, 0, fadeEnd);
+      fadeGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      fadeGrad.addColorStop(0.18, 'rgba(255, 255, 255, 0.56)');
+      fadeGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.34)');
+      fadeGrad.addColorStop(0.76, 'rgba(255, 255, 255, 0.10)');
+      fadeGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      rCtx.fillStyle = fadeGrad;
+      rCtx.fillRect(0, 0, W, H);
+      rCtx.restore();
 
-        rCtx.save();
-        rCtx.globalCompositeOperation = 'destination-in';
-        const fadeGrad = rCtx.createLinearGradient(0, 0, 0, reflHeight);
-        fadeGrad.addColorStop(0, 'rgba(255, 255, 255, 0.45)');
-        fadeGrad.addColorStop(0.32, 'rgba(255, 255, 255, 0.23)');
-        fadeGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.05)');
-        fadeGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-        rCtx.fillStyle = fadeGrad;
-        rCtx.fillRect(0, 0, W, reflHeight);
-        rCtx.restore();
-
-        ctx.drawImage(reflectionCanvas, 0, floorY - Math.round(10 * s));
-      }
+      ctx.drawImage(reflCanvas, 0, 0);
     }
 
     for (const box of placements) {
