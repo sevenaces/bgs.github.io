@@ -2,6 +2,7 @@ export interface PosterGameItem {
   id: string;
   name: string;
   thumbnail?: string;
+  hideThumbnail?: boolean;
 }
 
 export type PosterVariant = 'showcase' | 'logistics';
@@ -795,9 +796,10 @@ export async function renderPoster(
     contentCursorY = Math.max(leftStartY + leftContentH, qrY + qrTotalH);
   }
 
-  // 6. Game Boxes & Glossy Floor Reflection
+  // 6. Game Boxes & Glossy Floor Reflection (only games with thumbnail shown)
+  const showcaseGames = config.games.filter((g) => !g.hideThumbnail);
   const images = await Promise.all(
-    config.games.map((g) => (g.thumbnail ? loadImage(g.thumbnail) : Promise.resolve(null)))
+    showcaseGames.map((g) => (g.thumbnail ? loadImage(g.thumbnail) : Promise.resolve(null)))
   );
 
   // Reserve bottom space for glossy reflection + centered game names footer
@@ -815,7 +817,7 @@ export async function renderPoster(
   );
 
   let placements = computeBoxPlacements(
-    config.games,
+    showcaseGames,
     images,
     W,
     floorY,
@@ -832,7 +834,7 @@ export async function renderPoster(
       const allowedSpan = Math.max(110 * s, floorY - requiredTop);
       boxScale = Math.max(0.54, boxScale * (allowedSpan / currentSpan));
       placements = computeBoxPlacements(
-        config.games,
+        showcaseGames,
         images,
         W,
         floorY,

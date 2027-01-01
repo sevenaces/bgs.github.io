@@ -9,6 +9,7 @@ import {
   Copy,
   Download,
   Eye,
+  EyeOff,
   LayoutTemplate,
   Link2,
   MapPin,
@@ -156,7 +157,15 @@ export function PosterBuilder() {
     [selectedGames]
   );
 
-  const centerIndex = Math.floor(selectedGames.length / 2);
+  const visibleShowcaseIds = useMemo(
+    () => selectedGames.filter((g) => !g.hideThumbnail).map((g) => g.id),
+    [selectedGames]
+  );
+
+  const centerGameId =
+    visibleShowcaseIds.length > 0
+      ? visibleShowcaseIds[Math.floor(visibleShowcaseIds.length / 2)]
+      : null;
 
   const filteredLibrary = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -294,14 +303,41 @@ export function PosterBuilder() {
   };
 
   const makeCenterGame = (index: number) => {
-    if (selectedGames.length <= 1) return;
-    const target = Math.floor(selectedGames.length / 2);
-    if (index === target) return;
+    const targetGame = selectedGames[index];
+    if (!targetGame || targetGame.hideThumbnail) return;
+    if (visibleShowcaseIds.length <= 1) return;
+    const centerVisId = visibleShowcaseIds[Math.floor(visibleShowcaseIds.length / 2)];
+    const targetIdx = selectedGames.findIndex((g) => g.id === centerVisId);
+    if (targetIdx === -1 || index === targetIdx) return;
     setSelectedGames((prev) => {
       const copy = [...prev];
       const [item] = copy.splice(index, 1);
-      copy.splice(target, 0, item);
+      copy.splice(targetIdx, 0, item);
       return copy;
+    });
+  };
+
+  const toggleHideThumbnail = (id: string) => {
+    setSelectedGames((prev) => {
+      const target = prev.find((g) => g.id === id);
+      if (!target) return prev;
+      const nextHidden = !target.hideThumbnail;
+      const updated = { ...target, hideThumbnail: nextHidden };
+      const others = prev.filter((g) => g.id !== id);
+      if (nextHidden) {
+        // Move hidden (list-only) games to the right end of the lineup
+        return [...others, updated];
+      }
+      // When un-hiding, place right after the last visible game
+      const firstHiddenIdx = others.findIndex((g) => g.hideThumbnail);
+      if (firstHiddenIdx === -1) {
+        return [...others, updated];
+      }
+      return [
+        ...others.slice(0, firstHiddenIdx),
+        updated,
+        ...others.slice(firstHiddenIdx),
+      ];
     });
   };
 
@@ -779,7 +815,7 @@ export function PosterBuilder() {
                   Selected Lineup ({selectedGames.length})
                 </h2>
                 <p className="text-xs text-neutral-500 mt-0.5">
-                  Ordered left → right. The middle game sits front &amp; center.
+                  Ordered left → right. Click the eye icon to list a game&apos;s name only without its thumbnail.
                 </p>
               </div>
               {selectedGames.length > 0 && (
@@ -801,14 +837,17 @@ export function PosterBuilder() {
             ) : (
               <div className="flex items-stretch gap-2.5 overflow-x-auto pb-1.5">
                 {selectedGames.map((game, idx) => {
-                  const isCenter = idx === centerIndex;
+                  const isCenter = game.id === centerGameId;
+                  const isHidden = Boolean(game.hideThumbnail);
                   return (
                     <div
                       key={game.id}
                       className={`w-28 sm:w-32 shrink-0 flex flex-col rounded-xl border p-2 transition-colors ${
                         isCenter
                           ? 'bg-[#F70063]/10 border-[#F70063]/50'
-                          : 'bg-neutral-950/70 border-neutral-800/80'
+                          : isHidden
+                            ? 'bg-neutral-950/40 border-neutral-800/60'
+                            : 'bg-neutral-950/70 border-neutral-800/80'
                       }`}
                     >
                       <div className="relative w-full aspect-square rounded-lg overflow-hidden bg-neutral-800 mb-2">
@@ -816,7 +855,9 @@ export function PosterBuilder() {
                           <img
                             src={game.thumbnail}
                             alt={game.name}
-                            className="w-full h-full object-cover"
+                            className={`w-full h-full object-cover transition-opacity ${
+                              isHidden ? 'opacity-25 grayscale' : ''
+                            }`}
                           />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-[10px] text-neutral-500">
@@ -828,6 +869,23 @@ export function PosterBuilder() {
                             Center
                           </span>
                         )}
+                        {isHidden && (
+                          <span className="absolute left-1.5 bottom-1.5 px-1.5 py-0.5 rounded text-[9px] font-semibold uppercase tracking-wide bg-neutral-900/90 text-neutral-300 border border-neutral-700">
+                            List only
+                          </span>
+                        )}
+                        <button
+                          type="button"
+                          title={isHidden ? 'Show thumbnail on poster' : 'Hide thumbnail (name in list only)'}
+                          onClick={() => toggleHideThumbnail(game.id)}
+                          className={`absolute left-1 top-1 p-1 rounded-md transition-colors cursor-pointer ${
+                            isHidden
+                              ? 'bg-[#F70063] text-white hover:bg-[#d90057]'
+                              : 'bg-black/70 text-neutral-200 hover:text-white hover:bg-black'
+                          }`}
+                        >
+                          {isHidden ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                        </button>
                         <button
                           type="button"
                           title="Remove"
@@ -852,7 +910,7 @@ export function PosterBuilder() {
                         >
                           <ArrowLeft className="w-3.5 h-3.5" />
                         </button>
-                        {!isCenter && selectedGames.length > 2 ? (
+                        {!isCenter && !isHidden && visibleShowcaseIds.length > 2 ? (
                           <button
                             type="button"
                             title="Move to center"
